@@ -2,20 +2,12 @@
     .name = .zstrata_bench,
     .version = "0.2.0",
     .dependencies = .{
-        // zstrata is used as a library (its thread pool and its Vulkan layer). To build against a
-        // local checkout instead, replace url and hash with: .path = "../zstrata"
+        // zstrata is used as a library: its `zstrata` module has the thread pool, its `gpu` module the
+        // Vulkan layer with the bindings it is built with. To build against a local checkout:
+        // zig build --fork=../zstrata
         .zstrata = .{
-            .url = "git+https://github.com/AstraLibernis/zstrata#975c36514ba0ce9b3fd091f979c644af18675db9",
-            .hash = "zstrata-0.1.0-1cYpdeUoBAC7EW8g8Qhnn8A6tIO0zVktPbd9dUHQZs94",
-        },
-        // The same Vulkan bindings and headers zstrata is built with.
-        .vulkan = .{
-            .url = "git+https://github.com/Snektron/vulkan-zig?ref=zig-0.17-compat#1fa628fd49d89468241c2cab14bad41a312e79fc",
-            .hash = "vulkan-0.0.0-r7Ytxy2BAwCPqBJUCXp6XXMwWqFD3DNrMLWWQvRRSXOC",
-        },
-        .vulkan_headers = .{
-            .url = "https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/v1.4.341.tar.gz",
-            .hash = "N-V-__8AABJ5QgLfX-rcpaOGlg1YXcabW-m5cl5HEKkRsi3f",
+            .url = "git+https://github.com/AstraLibernis/zstrata#7f0ac7ef1a3ebe8cb4a885d7ead0ba7895faf34b",
+            .hash = "zstrata-0.2.0-1cYpdVD-BAAWxbQfQUTNZOZyD_16jPFpD6sriWBD0KeK",
         },
     },
     .minimum_zig_version = "0.17.0",

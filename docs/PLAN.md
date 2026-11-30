@@ -151,6 +151,10 @@ Each milestone ends with: tests pass in Debug, results committed, `PLAN.md` tick
 - **T Program timer ✓ (2026-11-23).** `zstrata-bench time`: whole programs timed from outside
   with hyperfine 2.0's options, statistics and JSON layout, plus Windows job-object metrics
   (process-tree memory, faults, processes, I/O). Checked against hyperfine: docs/TIMER.md.
+- **zstrata pin moved ✓ (2026-11-30, owner).** From 0.1.0 (975c365) to 7f0ac7e, through zstrata's
+  `zstrata` and `gpu` modules instead of its files by path. The pool (handshake fix, b0953b5) and
+  the Vulkan layer (quiet loader, LGPL) changed in between, so **results saved before this
+  commit were measured on the older pool and layer**; nothing has been rerun yet. 85 tests pass.
 - **B7 LLM and zmural slices.** Only when that work is live.
 - **B8 Use it.** Add the lookup to the Zig working habit (the zcanon skill text), and apply
   results to a project when that project is next worked on. Both touch other repos: ask first.
