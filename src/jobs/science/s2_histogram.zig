@@ -6,7 +6,7 @@
 //! Input: `n` 32-bit floats in [0, 1) (data.fillUnit, seed 12).
 //! Output: how many values fall in each of 256 equal-width bins (bin = floor(value * 256)).
 //! Answer (for comparing variants): every count weighted by (bin + 1), added up.
-//! Outside check: verify/science_jobs.py (NumPy).
+//! Outside check: zchecks zstrata-bench/science_jobs.py (NumPy).
 
 const std = @import("std");
 const harness = @import("../../harness.zig");

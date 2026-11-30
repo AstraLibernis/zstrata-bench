@@ -9,7 +9,7 @@
 //! Answer (for comparing variants): the five values added together; 0 for an empty column.
 //! The values are never negative, so their bit patterns sort in the same order as the numbers;
 //! every variant works on the bit patterns.
-//! Outside check: verify/science_jobs.py (NumPy).
+//! Outside check: zchecks zstrata-bench/science_jobs.py (NumPy).
 
 const std = @import("std");
 const harness = @import("../../harness.zig");

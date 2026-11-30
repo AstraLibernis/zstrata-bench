@@ -11,7 +11,7 @@
 //! Answer (for comparing variants): the 28 correlations added together; 0 for fewer than 2 rows.
 //! The table is held both ways round (one array per column, and row after row), so variants
 //! can differ in layout.
-//! Outside check: verify/science_jobs.py (NumPy).
+//! Outside check: zchecks zstrata-bench/science_jobs.py (NumPy).
 
 const std = @import("std");
 const harness = @import("../../harness.zig");

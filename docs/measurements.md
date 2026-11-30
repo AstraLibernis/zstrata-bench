@@ -17,7 +17,7 @@ is items per second; spread is (third quartile - first quartile) / median.
 
 32-bit floats summed into a 64-bit total. All ten variants agree with the reference at 15 edge
 sizes on 1, 3 and 16 threads, and the reference agrees with NumPy on 1,000 and 1,000,000 values
-(`verify/d1_sum.py`).
+(`d1_sum.py`, now in the zchecks repository under `zstrata-bench/`).
 
 | Variant | 10,000 values (40 KB) | 1,000,000 values (4 MB) | 100,000,000 values (400 MB) |
 |---|---|---|---|

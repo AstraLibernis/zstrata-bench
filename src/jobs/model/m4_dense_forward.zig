@@ -9,7 +9,7 @@
 //! Output: for every row and output, max(0, bias + sum over inputs of input * weight).
 //! Answer (for comparing variants): every output added together in 64-bit.
 //! The weights are held both ways round (output by output, and input by input).
-//! Outside check: verify/model_jobs.py (NumPy).
+//! Outside check: zchecks zstrata-bench/model_jobs.py (NumPy).
 
 const std = @import("std");
 const harness = @import("../../harness.zig");

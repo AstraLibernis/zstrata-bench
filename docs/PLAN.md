@@ -158,8 +158,8 @@ Each milestone ends with: tests pass in Debug, results committed, `PLAN.md` tick
 - **Tools in Zig ✓ (2026-11-30, owner: everything the project runs on is Zig).**
   `tools/machines.zig` replaces `ceiling.py`, `cmp_machines.py` and `linux-fullrun.sh`:
   `zig build ceiling | cmp-machines | fullrun`. Same answers as the Python on the saved
-  results. Python stays only in `verify/`, the outside check with NumPy, which nothing in the
-  build, the tests or the tools calls.
+  results. The outside checks with NumPy (`verify/`) moved to the separate private repository
+  `zchecks`, folder `zstrata-bench/`: no Python is left here.
 - **B7 LLM and zmural slices.** Only when that work is live.
 - **B8 Use it.** Add the lookup to the Zig working habit (the zcanon skill text), and apply
   results to a project when that project is next worked on. Both touch other repos: ask first.

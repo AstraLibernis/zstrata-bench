@@ -11,6 +11,6 @@
         },
     },
     .minimum_zig_version = "0.17.0",
-    .paths = .{ "build.zig", "build.zig.zon", "src", "shaders", "verify", "COPYING" },
+    .paths = .{ "build.zig", "build.zig.zon", "src", "shaders", "COPYING" },
     .fingerprint = 0x73ad9836e57adf79,
 }

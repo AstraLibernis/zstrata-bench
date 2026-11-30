@@ -11,7 +11,7 @@
 //! Output: for every large row whose key is in the small table, value * payload.
 //! Answer (for comparing variants): the number of matches plus the sum of those products.
 //! Every variant builds whatever index it needs inside its timed run.
-//! Outside check: verify/data_jobs.py (NumPy).
+//! Outside check: zchecks zstrata-bench/data_jobs.py (NumPy).
 
 const std = @import("std");
 const harness = @import("../../harness.zig");

@@ -5,7 +5,7 @@
 //!
 //! Input: `n` 32-bit floats in [0, 1) (data.fillUnit, seed 12345).
 //! Output: their sum, accumulated in 64-bit so every variant can be compared.
-//! Outside check: verify/d1_sum.py (NumPy) on 1,000,000 values.
+//! Outside check: zchecks zstrata-bench/d1_sum.py (NumPy) on 1,000,000 values.
 
 const std = @import("std");
 const harness = @import("../../harness.zig");

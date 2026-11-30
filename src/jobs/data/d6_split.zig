@@ -9,7 +9,7 @@
 //! comma otherwise. The text is cut off at exactly `n` bytes.
 //! Output: the position of every comma and newline, in order.
 //! Answer (for comparing variants): how many there are, plus the first, middle and last position.
-//! Outside check: verify/data_jobs.py (NumPy works the positions out from the field lengths
+//! Outside check: zchecks zstrata-bench/data_jobs.py (NumPy works the positions out from the field lengths
 //! without building the text).
 
 const std = @import("std");

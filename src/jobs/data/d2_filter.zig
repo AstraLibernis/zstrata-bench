@@ -8,7 +8,7 @@
 //! Answer (for comparing variants): how many passed, plus the first, middle and last of them.
 //! Two jobs share this file: D2 keeps about half the rows (the condition is a coin flip), D2s
 //! keeps about 1 in 100 (the condition is almost always false).
-//! Outside check: verify/data_jobs.py (NumPy).
+//! Outside check: zchecks zstrata-bench/data_jobs.py (NumPy).
 
 const std = @import("std");
 const harness = @import("../../harness.zig");

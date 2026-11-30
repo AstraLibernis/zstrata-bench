@@ -13,7 +13,7 @@
 //! Answer (for comparing variants): every 97th element of w', m' and v', and the last of each,
 //! added together in 64-bit. (Adding everything would cost as much as the step itself; the
 //! tests compare every element.)
-//! Outside check: verify/model_jobs.py (NumPy).
+//! Outside check: zchecks zstrata-bench/model_jobs.py (NumPy).
 
 const std = @import("std");
 const harness = @import("../../harness.zig");

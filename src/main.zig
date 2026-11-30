@@ -28,7 +28,7 @@ const usage =
     \\  map               write every answer to map/<machine>.tsv
     \\  list              jobs, variants and what each variant changes
     \\  check             which measurements are saved, stale or missing
-    \\  answer <job> <n>  the reference answer for n items (for the outside checks in verify/)
+    \\  answer <job> <n>  the reference answer for n items (for the outside checks, kept in the separate zchecks repository)
     \\  one <job> <variant> <n>
     \\                    build the input and run one variant once (for timing from outside)
     \\  time [options] <command>...

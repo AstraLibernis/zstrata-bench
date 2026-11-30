@@ -11,7 +11,7 @@
 //! (key % 1009 + 1), so a total credited to the wrong key changes the answer.
 //! Three jobs share this file and differ in how many groups there are: D4 has 1,000, D4m has
 //! 100,000, D4h has one group per four rows.
-//! Outside check: verify/data_jobs.py (NumPy).
+//! Outside check: zchecks zstrata-bench/data_jobs.py (NumPy).
 
 const std = @import("std");
 const harness = @import("../../harness.zig");

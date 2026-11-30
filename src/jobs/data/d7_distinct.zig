@@ -10,7 +10,7 @@
 //! added up over them, so a missing or repeated key changes the answer.
 //! Two jobs share this file: D7 has 1,000 different keys (nearly everything is a repeat), D7u has
 //! one different key per two rows (about four rows in ten are first appearances).
-//! Outside check: verify/data_jobs.py (NumPy).
+//! Outside check: zchecks zstrata-bench/data_jobs.py (NumPy).
 
 const std = @import("std");
 const harness = @import("../../harness.zig");

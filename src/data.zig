@@ -3,7 +3,7 @@
 
 //! Synthetic inputs. Every job gets the same values on every run and on every machine, and the
 //! generators are simple enough to repeat exactly in Python for the outside checks
-//! (verify/common.py holds the same three functions).
+//! (zchecks zstrata-bench/common.py holds the same three functions).
 
 /// One step of the 32-bit linear congruential generator all inputs come from.
 pub fn next(state: *u32) u32 {

@@ -7,7 +7,7 @@
 //! Output: the mean, the population variance (mean of squares minus the square of the mean,
 //! both sums kept in 64-bit), the minimum and the maximum.
 //! Answer (for comparing variants): the four added together; 0 for an empty column.
-//! Outside check: verify/science_jobs.py (NumPy).
+//! Outside check: zchecks zstrata-bench/science_jobs.py (NumPy).
 
 const std = @import("std");
 const harness = @import("../../harness.zig");

@@ -9,7 +9,7 @@
 //! Answer (for comparing variants): those nearest distances added together in 64-bit; 0 for
 //! fewer than 2 points.
 //! The points are held both ways round (one array per dimension, and point after point).
-//! Outside check: verify/science_jobs.py (NumPy).
+//! Outside check: zchecks zstrata-bench/science_jobs.py (NumPy).
 
 const std = @import("std");
 const harness = @import("../../harness.zig");

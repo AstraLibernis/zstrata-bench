@@ -21,7 +21,7 @@ src/data.zig                 seeded input generators (same input every run)
 src/timer/                   `time`: whole programs timed from outside (docs/TIMER.md)
 src/jobs/<group>/<job>.zig   one file per job: spec, reference, variants
 shaders/                     GPU variants
-verify/<job>.py              the outside check (NumPy / pandas / SciPy)
+(zchecks repository)         the outside checks (NumPy / pandas / SciPy): not part of this project
 results/<machine>/<job>/     one small file per measurement, saved as it finishes
 map/<machine>.tsv            the distilled answers that `look` reads
 docs/measurements.md         numbers and what they mean
@@ -46,8 +46,11 @@ zig build run -Doptimize=ReleaseFast -- time 'prog a' 'prog b'   time whole prog
 
 1. **Write the spec** at the top of `src/jobs/<group>/<job>.zig`: input, output, one paragraph.
 2. **Write the reference**: the plainest correct code, one thread, no tricks.
-3. **Write the outside check** `verify/<job>.py` with an established library. Run it once on a small
-   seeded input and confirm the reference matches. Record that in the job file's header.
+3. **The outside check.** A second source for the reference, written with an established library
+   (NumPy, pandas, SciPy), lives in the separate private repository `zchecks`, folder
+   `zstrata-bench/`, and is run by hand with `zstrata-bench answer <job> <n>`'s output. Nothing
+   here calls it. A new one is written only when the owner asks for it; the job file's header
+   records which check confirmed the reference and when.
 4. **Add variants one choice at a time.** Name each by what it changes (`lanes16`, `threads`,
    `radix`, `gpu`). A variant that changes two things at once cannot be read afterwards.
 5. **Test**: every variant against the reference, at sizes that hit the edges (0, 1, one less and

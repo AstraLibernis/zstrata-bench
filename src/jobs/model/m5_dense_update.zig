@@ -11,7 +11,7 @@
 //! Answer (for comparing variants): every new weight added together in 64-bit.
 //! Every variant adds one weight's terms in batch order; the fused ones round once per term
 //! instead of twice.
-//! Outside check: verify/model_jobs.py (NumPy).
+//! Outside check: zchecks zstrata-bench/model_jobs.py (NumPy).
 
 const std = @import("std");
 const harness = @import("../../harness.zig");

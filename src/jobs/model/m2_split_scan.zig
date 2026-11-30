@@ -10,7 +10,7 @@
 //! is largest, where GL and HL are the sums over bins 0..b and GR, HR the rest; the first such
 //! bin on a tie.
 //! Answer (for comparing variants): every histogram's best value plus its bin number, added up.
-//! Outside check: verify/model_jobs.py (NumPy).
+//! Outside check: zchecks zstrata-bench/model_jobs.py (NumPy).
 
 const std = @import("std");
 const harness = @import("../../harness.zig");

@@ -11,7 +11,7 @@
 //! Answer (for comparing variants): every sum weighted by its feature and bin number:
 //! (feature + 1) * (bin + 1) * (gradient sum + hessian sum / 2), added up.
 //! The bins are held both ways round (one array per feature, and row after row).
-//! Outside check: verify/model_jobs.py (NumPy).
+//! Outside check: zchecks zstrata-bench/model_jobs.py (NumPy).
 
 const std = @import("std");
 const harness = @import("../../harness.zig");

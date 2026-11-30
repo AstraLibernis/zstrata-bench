@@ -8,7 +8,7 @@
 //! Answer (for comparing variants): the sum of the keys at positions 0, n/3, n/2 and n-1.
 //! Every variant first copies the unsorted keys into its work buffer, so each timed run sorts
 //! the same data; that copy is part of every variant's time.
-//! Outside check: verify/data_jobs.py (NumPy).
+//! Outside check: zchecks zstrata-bench/data_jobs.py (NumPy).
 
 const std = @import("std");
 const harness = @import("../../harness.zig");

@@ -12,7 +12,7 @@
 //!   value of leaf j       unit(data.mix(base + j + 900000)) - 0.5
 //! Output: for every row, the sum of its 100 leaf values (added in tree order, in 32-bit).
 //! Answer (for comparing variants): those row sums added together in 64-bit.
-//! Outside check: verify/model_jobs.py (NumPy).
+//! Outside check: zchecks zstrata-bench/model_jobs.py (NumPy).
 
 const std = @import("std");
 const harness = @import("../../harness.zig");

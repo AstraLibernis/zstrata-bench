@@ -11,7 +11,7 @@
 //! Every variant adds the terms of one element in the same order (k rising). Variants that use
 //! the fused multiply-add instruction round once per term instead of twice, so their results
 //! differ from the others in the last bits; the rest are equal bit for bit.
-//! Outside check: verify/science_jobs.py (NumPy, which uses a tuned library and another order,
+//! Outside check: zchecks zstrata-bench/science_jobs.py (NumPy, which uses a tuned library and another order,
 //! so it is compared more loosely).
 
 const std = @import("std");
