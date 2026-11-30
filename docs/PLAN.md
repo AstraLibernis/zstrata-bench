@@ -155,6 +155,11 @@ Each milestone ends with: tests pass in Debug, results committed, `PLAN.md` tick
   `zstrata` and `gpu` modules instead of its files by path. The pool (handshake fix, b0953b5) and
   the Vulkan layer (quiet loader, LGPL) changed in between, so **results saved before this
   commit were measured on the older pool and layer**; nothing has been rerun yet. 85 tests pass.
+- **Tools in Zig ✓ (2026-11-30, owner: everything the project runs on is Zig).**
+  `tools/machines.zig` replaces `ceiling.py`, `cmp_machines.py` and `linux-fullrun.sh`:
+  `zig build ceiling | cmp-machines | fullrun`. Same answers as the Python on the saved
+  results. Python stays only in `verify/`, the outside check with NumPy, which nothing in the
+  build, the tests or the tools calls.
 - **B7 LLM and zmural slices.** Only when that work is live.
 - **B8 Use it.** Add the lookup to the Zig working habit (the zcanon skill text), and apply
   results to a project when that project is next worked on. Both touch other repos: ask first.
@@ -162,7 +167,7 @@ Each milestone ends with: tests pass in Debug, results committed, `PLAN.md` tick
 ## Ceiling target (Linux against Windows, set 2026-11-27)
 
 The target is **parity with Windows on the same machine, not beating it**. Rows where Linux is
-ahead are never work items. Check: `tools/ceiling.py` (Linux results against Windows'); exit 0 =
+ahead are never work items. Check: `zig build ceiling` (Linux results against Windows'); exit 0 =
 met.
 
 - **Met when** no job's median Linux/Windows rate is under 0.95, and no row is under 0.85x beyond
@@ -176,7 +181,7 @@ met.
 - **A change counts** only when it beats the noise floor in a repeat and has a named cause
   (example: `src/aligned.zig`, 26 rows past the noise floor, all 16-wide loops on cached data).
 
-State on 2026-11-27 (evening): **target met** (`tools/ceiling.py` exit 0). Job medians
+State on 2026-11-27 (evening): **target met** (`zig build ceiling` exit 0). Job medians
 0.98-1.03, overall 1.00. D6 `std` and D7 `sort` at 10,000 are `tried`. The last open row, S6
 `gpu+transfer`, was a code fault: the transpose wrote single floats with a row stride straight
 into the write-combined staging buffer. Built in cached memory and copied once, it runs 1.8x

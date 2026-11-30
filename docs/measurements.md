@@ -670,8 +670,8 @@ What this adds to the list below:
 
 Fedora 45, kernel 7.3.6, governor `performance`, EPP `performance`, load 0.4 before the run.
 `results/znver5-16t-linux`: one full pass with the aligning allocator under zstrata's custom GPU
-profile (`tools/linux-fullrun.sh`), then V2, D6, D7 and D2s rerun once. `map/znver5-16t-linux.tsv`
-is written from it. Ceiling check: `tools/ceiling.py` (PLAN.md, "Ceiling target").
+profile (`zig build fullrun`), then V2, D6, D7 and D2s rerun once. `map/znver5-16t-linux.tsv`
+is written from it. Ceiling check: `zig build ceiling` (PLAN.md, "Ceiling target").
 
 - **Parity.** 486 shared measurements, median Linux/Windows rate 1.00; every job median
   0.98-1.03. [MEASURED]

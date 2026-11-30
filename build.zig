@@ -47,7 +47,42 @@ pub fn build(b: *std.Build) void {
     // Khronos validation layer is used when it can be found.
     const tests = b.addRunArtifact(b.addTest(.{ .root_module = mod }));
     useLocalLayers(b, tests);
-    b.step("test", "Every variant of every job against its reference").dependOn(&tests.step);
+    const test_step = b.step("test", "Every variant of every job against its reference");
+    test_step.dependOn(&tests.step);
+
+    // Saved measurements of two machines against each other, and the full Linux run
+    // (tools/machines.zig).
+    const machines_mod = b.createModule(.{ .root_source_file = b.path("tools/machines.zig"), .target = target, .optimize = optimize });
+    const machines_exe = b.addExecutable(.{ .name = "machines", .root_module = machines_mod });
+    inline for (.{
+        .{ "ceiling", "Is the Linux work at its ceiling target: zig build ceiling [-- LINUX WINDOWS]" },
+        .{ "cmp-machines", "Two machines' saved measurements: zig build cmp-machines -- A B [--min 1.10]" },
+        .{ "fullrun", "Every job again under the custom GPU profile (Linux): zig build fullrun [-- run args]" },
+    }) |cmd| {
+        const machines = b.addRunArtifact(machines_exe);
+        machines.setCwd(b.path("."));
+        machines.addArg(cmd[0]);
+        machines.addPassthruArgs();
+        useLocalVulkan(b, machines);
+        b.step(cmd[0], cmd[1]).dependOn(&machines.step);
+    }
+    test_step.dependOn(&b.addRunArtifact(b.addTest(.{ .root_module = machines_mod })).step);
+}
+
+/// On Linux, point a run at the Vulkan loader and RADV driver kept under `$VKPREFIX` (default
+/// `~/.local/vulkan/usr`), as zstrata's tools/env.sh does, when they are there.
+fn useLocalVulkan(b: *std.Build, run: *std.Build.Step.Run) void {
+    if (b.graph.host.result.os.tag != .linux) return;
+    const env = &b.graph.environ_map;
+    const prefix = env.get("VKPREFIX") orelse b.fmt("{s}/.local/vulkan/usr", .{env.get("HOME") orelse return});
+    const icd = b.fmt("{s}/share/vulkan/icd.d/radeon_icd.x86_64.json", .{prefix});
+    std.Io.Dir.accessAbsolute(b.graph.io, icd, .{}) catch return;
+    const lib = b.fmt("{s}/lib64", .{prefix});
+    run.setEnvironmentVariable("LD_LIBRARY_PATH", if (env.get("LD_LIBRARY_PATH")) |old| b.fmt("{s}:{s}", .{ lib, old }) else lib);
+    run.setEnvironmentVariable("VK_DRIVER_FILES", icd);
+    run.setEnvironmentVariable("VK_ADD_LAYER_PATH", b.fmt("{s}/share/vulkan/explicit_layer.d", .{prefix}));
+    run.setEnvironmentVariable("AMDGPU_ASIC_ID_TABLE_PATHS", b.fmt("{s}/share/libdrm", .{prefix}));
+    run.setEnvironmentVariable("MESA_VK_IGNORE_CONFORMANCE_WARNING", "1");
 }
 
 /// shaders/<name>.comp -> SPIR-V with glslc from `$VKPREFIX/bin` (default: the per-user shaderc
