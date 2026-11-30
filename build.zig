@@ -12,21 +12,9 @@ pub fn build(b: *std.Build) void {
 
     // zstrata is used as a library: its thread pool is the one every threaded variant runs on,
     // and its Vulkan layer is the one every GPU variant runs on.
-    const zstrata = b.dependency("zstrata", .{});
-    const pool = b.createModule(.{
-        .root_source_file = zstrata.path("src/cpu/pool.zig"),
-        .target = target,
-        .optimize = optimize,
-    });
-    const vulkan = b.dependency("vulkan", .{
-        .registry = b.dependency("vulkan_headers", .{}).path("registry/vk.xml"),
-    }).module("vulkan-zig");
-    const gpu = b.createModule(.{
-        .root_source_file = zstrata.path("src/gpu.zig"),
-        .target = target,
-        .optimize = optimize,
-        .imports = &.{.{ .name = "vulkan", .module = vulkan }},
-    });
+    // Its `zstrata` module has the pool, its `gpu` module the Vulkan layer with the bindings it
+    // is built with; `program = false` leaves its measuring program out.
+    const zstrata = b.dependency("zstrata", .{ .target = target, .optimize = optimize, .program = false });
 
     const mod = b.createModule(.{
         .root_source_file = b.path("src/main.zig"),
@@ -35,8 +23,8 @@ pub fn build(b: *std.Build) void {
         // libc so the Vulkan loader can be opened with the system's own loader on Linux.
         .link_libc = true,
         .imports = &.{
-            .{ .name = "pool", .module = pool },
-            .{ .name = "gpu", .module = gpu },
+            .{ .name = "zstrata", .module = zstrata.module("zstrata") },
+            .{ .name = "gpu", .module = zstrata.module("gpu") },
         },
     });
     for (shaders) |name| {

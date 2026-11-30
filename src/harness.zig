@@ -6,7 +6,7 @@
 
 const std = @import("std");
 const builtin = @import("builtin");
-pub const Pool = @import("pool").Pool;
+pub const Pool = @import("zstrata").Pool;
 pub const Gpu = @import("gpu_kit.zig").Gpu;
 
 pub const max_threads = 64;
