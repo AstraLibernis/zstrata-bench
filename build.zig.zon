@@ -6,7 +6,7 @@
         // Vulkan layer with the bindings it is built with. To build against a local checkout:
         // zig build --fork=../zstrata
         .zstrata = .{
-            .url = "git+https://github.com/AstraLibernis/zstrata#7f0ac7ef1a3ebe8cb4a885d7ead0ba7895faf34b",
+            .url = "git+https://github.com/AstraLibernis/zstrata#fbc4db7f9393fe8173b8d0d6d5fe01aabe1b5547",
             .hash = "zstrata-0.2.0-1cYpdVD-BAAWxbQfQUTNZOZyD_16jPFpD6sriWBD0KeK",
         },
     },
